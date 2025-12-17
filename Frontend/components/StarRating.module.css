@@ -1,0 +1,39 @@
+.starRating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.starFilled {
+    color: #f59e0b;
+}
+
+.starEmpty {
+    color: #d1d5db;
+}
+
+:global(.dark) .starEmpty {
+    color: #c0c0c0;
+}
+
+.ratingCount {
+    margin-left: 6px;
+    font-size: 0.875em;
+    opacity: 0.9;
+    white-space: nowrap;
+}
+
+/* Light text variant for overlays */
+.starRating.lightText .ratingCount {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.starRating.lightText .starFilled {
+    color: #fbbf24;
+}
+
+.starRating.lightText .starEmpty {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+

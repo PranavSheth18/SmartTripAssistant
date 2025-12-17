@@ -1,0 +1,309 @@
+.widgetContainer {
+    background: linear-gradient(135deg, #fefefe 0%, #f8f9fa 100%);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+:global(.dark) .widgetContainer {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.header {
+    margin-bottom: 16px;
+}
+
+.titleRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+:global(.dark) .title {
+    color: #f3f4f6;
+}
+
+.titleIcon {
+    color: #f59e0b;
+}
+
+.mapsLink {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: #6b7280;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.mapsLink:hover {
+    color: #3b82f6;
+}
+
+:global(.dark) .mapsLink {
+    color: #9ca3af;
+}
+
+:global(.dark) .mapsLink:hover {
+    color: #60a5fa;
+}
+
+.overallRating {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 12px;
+}
+
+:global(.dark) .overallRating {
+    background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+}
+
+.ratingNumber {
+    font-size: 32px;
+    font-weight: 700;
+    color: #d97706;
+}
+
+:global(.dark) .ratingNumber {
+    color: #fbbf24;
+}
+
+.ratingDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* Star rating styles moved to StarRating.module.css */
+
+.totalRatings {
+    font-size: 12px;
+    color: #92400e;
+}
+
+:global(.dark) .totalRatings {
+    color: #fcd34d;
+}
+
+.reviewsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reviewCard {
+    padding: 14px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.reviewCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+:global(.dark) .reviewCard {
+    background: #374151;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+:global(.dark) .reviewCard:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.reviewHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+
+.authorInfo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.authorPhoto {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.authorPhotoPlaceholder {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+
+:global(.dark) .authorPhotoPlaceholder {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%);
+    color: #9ca3af;
+}
+
+.authorDetails {
+    display: flex;
+    flex-direction: column;
+}
+
+.authorName {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+:global(.dark) .authorName {
+    color: #f3f4f6;
+}
+
+.reviewTime {
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+.reviewText {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #4b5563;
+    margin: 0;
+}
+
+:global(.dark) .reviewText {
+    color: #d1d5db;
+}
+
+.showMore {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.showMore span {
+    font-size: 12px;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+:global(.dark) .showMore span {
+    color: #9ca3af;
+}
+
+.emptyState {
+    padding: 24px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Skeleton loading styles */
+.skeletonTitle {
+    width: 100px;
+    height: 20px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+:global(.dark) .skeletonTitle {
+    background: linear-gradient(90deg, #374151 0%, #4b5563 50%, #374151 100%);
+    background-size: 200% 100%;
+}
+
+.reviewCardSkeleton {
+    display: flex;
+    gap: 12px;
+    padding: 14px;
+    background: white;
+    border-radius: 12px;
+}
+
+:global(.dark) .reviewCardSkeleton {
+    background: #374151;
+}
+
+.skeletonAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    flex-shrink: 0;
+}
+
+:global(.dark) .skeletonAvatar {
+    background: linear-gradient(90deg, #4b5563 0%, #6b7280 50%, #4b5563 100%);
+    background-size: 200% 100%;
+}
+
+.skeletonContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skeletonLine {
+    width: 100%;
+    height: 14px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+:global(.dark) .skeletonLine {
+    background: linear-gradient(90deg, #4b5563 0%, #6b7280 50%, #4b5563 100%);
+    background-size: 200% 100%;
+}
+
+.skeletonLineShort {
+    width: 60%;
+    height: 14px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #f3f4f6 50%, #e5e7eb 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 4px;
+}
+
+:global(.dark) .skeletonLineShort {
+    background: linear-gradient(90deg, #4b5563 0%, #6b7280 50%, #4b5563 100%);
+    background-size: 200% 100%;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+

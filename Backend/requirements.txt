@@ -1,0 +1,23 @@
+# Core framework
+Django==5.1.2
+
+# API
+djangorestframework==3.15.2
+
+# CORS
+django-cors-headers==4.4.0
+
+# Environment variables
+python-dotenv==1.0.1
+
+# Google Gemini AI
+google-generativeai==0.3.1
+
+# HTTP requests for API calls
+requests==2.31.0
+
+# RAG and Vector Database (using FAISS instead of ChromaDB for Windows compatibility)
+# Note: faiss-cpu==1.9.0 doesn't exist, using 1.9.0.post1 instead (macOS/Python 3.13 compatible)
+faiss-cpu>=1.9.0.post1,<2.0.0
+sentence-transformers>=2.3.1
+tiktoken>=0.5.2

@@ -1,0 +1,203 @@
+.locationImageGallery {
+    position: relative;
+    width: 100%;
+}
+
+.locationSwiper {
+    padding: 20px 0 0;
+    width: 100%;
+}
+
+/* Fixed width slides */
+.locationSwiper :global(.swiper-slide) {
+    width: 280px !important;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.swiperSlide {
+    width: 280px !important;
+    height: auto;
+}
+
+.locationSwiper :global(.swiper-button-next),
+.locationSwiper :global(.swiper-button-prev) {
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+.locationSwiper :global(.swiper-button-next:hover),
+.locationSwiper :global(.swiper-button-prev:hover) {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.1);
+}
+
+.locationSwiper :global(.swiper-button-next:after),
+.locationSwiper :global(.swiper-button-prev:after) {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.locationSwiper :global(.swiper-pagination) {
+    bottom: 20px;
+}
+
+.locationSwiper :global(.swiper-pagination-bullet) {
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 1;
+    width: 12px;
+    height: 12px;
+    transition: all 0.3s ease;
+}
+
+.locationCardImage{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.locationSwiper :global(.swiper-pagination-bullet-active) {
+    background: white;
+    transform: scale(1.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+
+    .locationSwiper :global(.swiper-button-next),
+    .locationSwiper :global(.swiper-button-prev) {
+        display: none;
+    }
+
+    .locationSwiper {
+        padding: 10px 0 40px 0;
+    }
+}
+
+/* Custom scrollbar for webkit browsers */
+.locationSwiper::-webkit-scrollbar {
+    display: none;
+}
+
+/* Ensure smooth transitions */
+.locationSwiper :global(.swiper-slide:hover) {
+    transform: translateY(-6px);
+}
+
+.slideContainer {
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.imageContainer {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    width: 100%;
+    height: 100%;
+}
+
+.imageContainer :global(img) {
+    transition: transform 0.7s ease;
+}
+
+.slideContainer:hover :global(img) {
+    transform: scale(1.05);
+}
+
+.gradientOverlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%);
+}
+
+.contentOverlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    color: white;
+}
+
+.contentWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+    transition: color 0.3s ease;
+}
+
+.slideContainer:hover .title {
+    color: hsl(var(--p) / 1);
+}
+
+.truncated {
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    position: relative;
+}
+
+.readMoreBtn {
+    display: inline-block;
+    background: none;
+    border: none;
+    margin-top: 5px;
+    color: hsl(var(--p) / 1);
+    font-size: 0.875rem;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.readLessBtn {
+    display: inline-block;
+    background: none;
+    border: none;
+    margin-top: 5px;
+    color: hsl(var(--p) / 1);
+    font-size: 0.875rem;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.readMoreBtn:hover, .readLessBtn:hover {
+    text-decoration: underline;
+}
+
+.locationWrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: rgb(209 213 219);
+}
+
+.locationIcon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.locationText {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

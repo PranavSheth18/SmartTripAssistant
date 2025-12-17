@@ -1,0 +1,374 @@
+.locationMapsContainer {
+    position: relative;
+    width: 100%;
+    border-radius: 1rem;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+.loadingOverlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.loadingSpinner {
+    color: white;
+    font-size: 1.125rem;
+    font-weight: 500;
+    padding: 1rem 2rem;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 0.5rem;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.errorContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FEE2E2;
+    border: 2px dashed #DC2626;
+    border-radius: 1rem;
+    padding: 2rem;
+    color: #991B1B;
+    font-weight: 500;
+    text-align: center;
+}
+
+.infoWindowContent {
+    max-width: 240px;
+    padding: 0;
+    margin: 0;
+    pointer-events: auto;
+    display: block !important;
+    visibility: visible !important;
+    outline: none !important;
+}
+
+.infoWindowContent:focus,
+.infoWindowContent:focus-visible,
+.infoWindowContent:focus-within {
+    outline: none !important;
+}
+
+/* Remove outline from all children */
+.infoWindowContent * {
+    outline: none !important;
+}
+
+.infoWindowContent *:focus,
+.infoWindowContent *:focus-visible {
+    outline: none !important;
+}
+
+/* Override Google Maps InfoWindow default styles */
+.infoWindowContent :global(.gm-style-iw) {
+    padding: 0 !important;
+}
+
+.infoWindowContent :global(.gm-style-iw-d) {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+.infoWindowContent :global(.gm-style-iw-c) {
+    padding: 0 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Marker hover effects */
+:global(.gm-style .gm-style-iw-t::after) {
+    background: white;
+}
+
+/* Map Legend Styles */
+.mapLegend {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+    z-index: 10;
+    min-width: 200px;
+    max-width: 280px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.legendHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+.legendTitle {
+    font-weight: 700;
+    font-size: 14px;
+    color: #1a1a1a;
+    letter-spacing: 0.3px;
+}
+
+.legendToggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.legendToggle:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1a1a1a;
+}
+
+.legendItems {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.legendItem:hover {
+    background: rgba(0, 0, 0, 0.06);
+    transform: translateX(2px);
+}
+
+.legendItem:active {
+    transform: translateX(2px) scale(0.98);
+}
+
+.legendItemActive {
+    background: rgba(0, 0, 0, 0.08) !important;
+    border-left: 3px solid #bababa;
+    padding-left: 5px;
+}
+
+.legendItemActive .legendLabel {
+    color: #000;
+    font-weight: 600;
+}
+
+.legendColorBox {
+    width: 32px;
+    height: 20px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+.legendLabel {
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+    line-height: 1.3;
+    user-select: none;
+}
+
+.legendItem:hover .legendLabel {
+    color: #000;
+    font-weight: 600;
+}
+
+.showLegendButton {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 0px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    transition: all 0.2s ease;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.showLegendButton:hover {
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.showLegendButton svg {
+    width: 18px;
+    height: 18px;
+}
+
+.resetViewButton {
+    position: absolute;
+    bottom: 24px;
+    right: 65px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    transition: all 0.2s ease;
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.resetViewButton:hover {
+    background: rgba(255, 255, 255, 1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+
+.resetViewButton svg {
+    width: 18px;
+    height: 18px;
+}
+
+.durationLabel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #333;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    min-width: 80px;
+}
+
+.durationLabel svg {
+    flex-shrink: 0;
+    color: #666;
+}
+
+.durationLabel span {
+    color: #1a1a1a;
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .infoWindowContent {
+        max-width: 200px;
+    }
+    
+    .loadingSpinner {
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    .mapLegend {
+        top: 12px;
+        right: 12px;
+        padding: 12px;
+        min-width: 160px;
+        max-width: 220px;
+    }
+    
+    .legendTitle {
+        font-size: 12px;
+    }
+    
+    .legendLabel {
+        font-size: 11px;
+    }
+    
+    .legendColorBox {
+        width: 28px;
+        height: 16px;
+    }
+    
+    .showLegendButton {
+        top: 12px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+    
+    .resetViewButton {
+        bottom: 16px;
+        right: 12px;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+

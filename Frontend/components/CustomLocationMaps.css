@@ -1,0 +1,52 @@
+/* Remove padding from InfoWindow */
+.gm-style .gm-style-iw-c {
+    padding: 0 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+}
+
+.gm-style-iw-ch {
+    padding: 0 !important;
+}
+
+.gm-style .gm-style-iw-d {
+    overflow: visible !important;
+    padding: 0 !important;
+}
+
+/* Hide the close button */
+.gm-style .gm-ui-hover-effect {
+    display: none !important;
+}
+
+/* Hide the white arrow/tail that causes jittery behavior */
+.gm-style .gm-style-iw-t:after {
+    display: none !important;
+}
+
+.gm-style .gm-style-iw-tc {
+    display: none !important;
+}
+
+/* Remove pointer/tail shadow */
+.gm-style .gm-style-iw-t::after {
+    display: none !important;
+}
+
+/* Remove focus outline from InfoWindow and its contents */
+.gm-style .gm-style-iw-c,
+.gm-style .gm-style-iw-c:focus,
+.gm-style .gm-style-iw-d,
+.gm-style .gm-style-iw-d:focus {
+    outline: none !important;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1) !important;
+}
+
+/* Remove focus from any focusable elements inside InfoWindow */
+.gm-style .gm-style-iw * {
+    outline: none !important;
+}
+
+.gm-style .gm-style-iw *:focus {
+    outline: none !important;
+}

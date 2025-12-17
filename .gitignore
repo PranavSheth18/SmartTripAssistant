@@ -1,0 +1,100 @@
+# Frontend specific ignores
+# Logs
+Frontend/logs
+Frontend/*.log
+Frontend/npm-debug.log*
+Frontend/yarn-debug.log*
+Frontend/yarn-error.log*
+Frontend/pnpm-debug.log*
+Frontend/lerna-debug.log*
+
+# Dependencies
+Frontend/node_modules
+Frontend/.pnp
+Frontend/.pnp.js
+
+# Build files
+Frontend/dist
+Frontend/dist-ssr
+Frontend/build
+Frontend/coverage
+Frontend/.vite
+Frontend/.rollup.cache
+
+# Local development
+Frontend/*.local
+Frontend/.env.local
+Frontend/.env.development.local
+Frontend/.env.test.local
+Frontend/.env.production.local
+
+# Backend specific ignores
+# Python bytecode
+Backend/__pycache__/
+Backend/**/__pycache__/
+Backend/**/**/__pycache__/
+Backend/*.py[cod]
+Backend/*$py.class
+
+# Virtual environments
+Backend/venv/
+Backend/env/
+Backend/.env
+Backend/.venv
+
+# Django stuff
+Backend/*.log
+Backend/local_settings.py
+Backend/db.sqlite3
+Backend/db.sqlite3-journal
+Backend/media
+
+# Coverage and testing
+Backend/.coverage
+Backend/htmlcov/
+Backend/.tox/
+Backend/.pytest_cache/
+Backend/coverage.xml
+Backend/*.cover
+
+# Translations
+Backend/*.mo
+Backend/*.pot
+
+# Environment files
+Backend/.env
+Backend/.env.*
+
+# Common ignores for both
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.sublime-workspace
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Temporary files
+*.tmp
+*~
+*.bak
+*.swp
+
+# RAG Vector Database (Backend)
+Backend/vector_data/
+Backend/chroma_data/
+*.index
+*.pkl
